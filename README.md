@@ -2,25 +2,25 @@
 
 A comprehensive restaurant management system built with Laravel 11, featuring clean architecture, performance optimizations, and modern development practices.
 
-## 📑 Table of Contents
+## Table of Contents
 
-- [Features](#-features)
-- [Architecture](#️-architecture)
-- [Database Schema](#-database-schema)
-- [Installation](#-installation)
-- [API Endpoints](#-api-endpoints)
-- [Admin Panel](#-admin-panel)
-- [Performance Features](#-performance-features)
-- [Security Features](#-security-features)
-- [Testing](#-testing)
-- [Monitoring & Analytics](#-monitoring--analytics)
-- [Deployment](#-deployment)
-- [Technologies Used](#-technologies-used)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Support](#-support)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Database Schema](#database-schema)
+- [Installation](#installation)
+- [API Endpoints](#api-endpoints)
+- [Admin Panel](#admin-panel)
+- [Performance Features](#performance-features)
+- [Security Features](#security-features)
+- [Testing](#testing)
+- [Monitoring & Analytics](#monitoring--analytics)
+- [Deployment](#deployment)
+- [Technologies Used](#technologies-used)
+- [Contributing](#contributing)
+- [License](#license)
+- [Support](#support)
 
-## 🚀 Features
+## Features
 
 ### Core Functionality
 
@@ -92,7 +92,7 @@ A comprehensive restaurant management system built with Laravel 11, featuring cl
 - **Revenue Management**: Automated revenue calculation and reporting
 - **Cache Management**: Intelligent caching with automatic invalidation
 
-## 🏗️ Architecture
+## Architecture
 
 ### Design Patterns
 - **Repository Pattern**: Data access abstraction
@@ -206,7 +206,7 @@ tests/                        # Test suite
 └── TestCase.php              # Base test class
 ```
 
-## 📊 Database Schema
+## Database Schema
 
 ### Core Tables
 
@@ -305,7 +305,7 @@ tests/                        # Test suite
 - Index on `status` field (orders)
 - Index on `is_active` fields for filtering
 
-## 🔧 Installation
+## Installation
 
 ### Prerequisites
 - **PHP**: 8.2 or higher
@@ -464,7 +464,7 @@ php artisan sail:install
 ./vendor/bin/sail artisan migrate
 ```
 
-## 📡 API Endpoints
+## API Endpoints
 
 All API endpoints are prefixed with `/api/v1/dashboard/` and return JSON responses in a standardized format.
 
@@ -626,7 +626,7 @@ For detailed API documentation, see the [docs](./docs/) directory:
 - [Products API Documentation](./docs/Products-API-Documentation.md)
 - [Users API Documentation](./docs/Users-API-Documentation.md)
 
-## 🎨 Admin Panel
+## Admin Panel
 
 Access the admin panel at `/admin` with comprehensive management features:
 
@@ -648,7 +648,7 @@ Access the admin panel at `/admin` with comprehensive management features:
 - Performance metrics and analytics
 - Manager assignment and contact details
 
-## ⚡ Performance Features
+## Performance Features
 
 ### Caching Strategy
 - **Redis Integration**: High-performance caching layer
@@ -668,7 +668,7 @@ Access the admin panel at `/admin` with comprehensive management features:
 - **Service Layer**: Optimized business logic
 - **API Resources**: Efficient data serialization
 
-## 🔒 Security Features
+## Security Features
 
 ### Input Validation
 - **Form Requests**: Comprehensive validation rules
@@ -682,7 +682,7 @@ Access the admin panel at `/admin` with comprehensive management features:
 - **CORS Configuration**: Cross-origin request handling
 - **Input Filtering**: SQL injection prevention
 
-## 🧪 Testing
+## Testing
 
 ### Test Structure
 ```bash
@@ -707,7 +707,7 @@ php artisan test --testsuite=Feature
 php artisan test --coverage
 ```
 
-## 📈 Monitoring & Analytics
+## Monitoring & Analytics
 
 ### Built-in Analytics
 - **Revenue Tracking**: Real-time revenue calculation
@@ -721,7 +721,7 @@ php artisan test --coverage
 - **API Response Times**: Endpoint performance tracking
 - **Error Logging**: Comprehensive error tracking
 
-## 🚀 Deployment
+## Deployment
 
 ### Production Setup
 1. **Environment Configuration**
@@ -752,7 +752,7 @@ FROM php:8.2-fpm
 # ... configuration
 ```
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 ### Backend
 - **Laravel 11**: PHP framework for web applications
@@ -781,7 +781,7 @@ FROM php:8.2-fpm
 - **predis/predis**: Redis client for PHP
 - **g4t/swagger**: Swagger documentation generator
 
-## 🤝 Contributing
+## Contributing
 
 ### Development Guidelines
 - Follow PSR-12 coding standards
@@ -796,11 +796,11 @@ FROM php:8.2-fpm
 - **Pest/PHPUnit**: Testing framework
 - **Laravel Pint**: Code formatting
 
-## 📝 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🆘 Support
+## Support
 
 For support and questions:
 - Create an issue in the repository
@@ -810,4 +810,4 @@ For support and questions:
 
 ---
 
-**Built with ❤️ using Laravel 11, Filament 3, and modern PHP practices**
+**Built with Laravel 11, Filament 3, and modern PHP practices**
