@@ -6,9 +6,15 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "elipzis/laravel-cacheable-model": "^0.5.1",
+        "filament/filament": "^4.0",
+        "g4t/swagger": "^4.0",
         "laravel/framework": "^11.9",
         "laravel/sanctum": "^4.0",
-        "laravel/tinker": "^2.9"
+        "laravel/telescope": "^5.15",
+        "laravel/tinker": "^2.9",
+        "predis/predis": "^3.2",
+        "ymigval/laravel-model-cache": "^1.1"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -23,7 +29,10 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
-        }
+        },
+        "files": [
+            "app/Helpers/helper.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
@@ -33,7 +42,8 @@
     "scripts": {
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi"
+            "@php artisan package:discover --ansi",
+            "@php artisan filament:upgrade"
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force"

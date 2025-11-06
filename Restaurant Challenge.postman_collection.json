@@ -1,0 +1,3218 @@
+{
+	"info": {
+		"_postman_id": "7d9f72da-e9d2-4e69-9691-fad7ec194da2",
+		"name": "Restaurant Challenge",
+		"description": "Laravel autogenerate swagger\n\nContact Support:\n Email: hussein4alaa@gmail.com",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "30930941"
+	},
+	"item": [
+		{
+			"name": "Api",
+			"item": [
+				{
+					"name": "v1",
+					"item": [
+						{
+							"name": "dashboard",
+							"item": [
+								{
+									"name": "Users",
+									"item": [
+										{
+											"name": "Get All Users",
+											"request": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/users?per_page=234",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"users"
+													],
+													"query": [
+														{
+															"key": "per_page",
+															"value": "234",
+															"description": "sometimes"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Create New User",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "formdata",
+													"formdata": [
+														{
+															"key": "name",
+															"value": "Ahmed Mohammed",
+															"type": "text"
+														},
+														{
+															"key": "email",
+															"value": "a@a.a",
+															"type": "text"
+														},
+														{
+															"key": "password",
+															"value": "password@123Yy",
+															"type": "text"
+														},
+														{
+															"key": "password_confirmation",
+															"value": "password@123Yy",
+															"type": "text"
+														}
+													]
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/users",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"users"
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "POST",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Validation Issues",
+													"originalRequest": {
+														"method": "POST",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+													"code": 422,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Get Specific User",
+											"request": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"users",
+														":user"
+													],
+													"variable": [
+														{
+															"key": "user",
+															"value": "2",
+															"description": "1"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Update Specific User",
+											"request": {
+												"method": "PUT",
+												"header": [],
+												"body": {
+													"mode": "urlencoded",
+													"urlencoded": [
+														{
+															"key": "name",
+															"value": "Ahmed Mohammed",
+															"type": "text"
+														},
+														{
+															"key": "email",
+															"value": "yyyy@y.y",
+															"type": "text"
+														},
+														{
+															"key": "password",
+															"value": "password@123Yy",
+															"type": "text"
+														},
+														{
+															"key": "password_confirmation",
+															"value": "password@123Yy",
+															"type": "text"
+														}
+													]
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"users",
+														":user"
+													],
+													"variable": [
+														{
+															"key": "user",
+															"value": "2",
+															"description": "user"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Validation exception",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Method Not Allowed",
+													"code": 405,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Delete Specific User",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"users",
+														":user"
+													],
+													"variable": [
+														{
+															"key": "user",
+															"value": "2",
+															"description": "user"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "successful Operation",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "page Not Found",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "Admins",
+									"item": [
+										{
+											"name": "Get All Admins",
+											"request": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/admins?per_page=1",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"admins"
+													],
+													"query": [
+														{
+															"key": "per_page",
+															"value": "1",
+															"description": "sometimes"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Create New Admin",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "formdata",
+													"formdata": [
+														{
+															"key": "name",
+															"value": "Ahmed Mohammed",
+															"type": "text"
+														},
+														{
+															"key": "email",
+															"value": "a@a.a1111111",
+															"type": "text"
+														},
+														{
+															"key": "password",
+															"value": "password@123Yy",
+															"type": "text"
+														},
+														{
+															"key": "password_confirmation",
+															"value": "password@123Yy",
+															"type": "text"
+														},
+														{
+															"key": "is_active",
+															"value": "",
+															"description": "nullable | 0 or 1 | default:1",
+															"type": "text"
+														}
+													]
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/admins",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"admins"
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "POST",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Validation Issues",
+													"originalRequest": {
+														"method": "POST",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+													"code": 422,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Get Specific Admin",
+											"request": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/admins/:admin",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"admins",
+														":admin"
+													],
+													"variable": [
+														{
+															"key": "admin",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Update Specific Admin",
+											"request": {
+												"method": "PUT",
+												"header": [],
+												"body": {
+													"mode": "urlencoded",
+													"urlencoded": [
+														{
+															"key": "name",
+															"value": "Ahmed Mohammed111111",
+															"type": "text"
+														},
+														{
+															"key": "email",
+															"value": "y@y.y34234",
+															"type": "text"
+														},
+														{
+															"key": "password",
+															"value": "password@123Yy1",
+															"type": "text"
+														},
+														{
+															"key": "password_confirmation",
+															"value": "password@123Yy1",
+															"type": "text"
+														}
+													]
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/admins/:admin",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"admins",
+														":admin"
+													],
+													"variable": [
+														{
+															"key": "admin",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Validation exception",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Method Not Allowed",
+													"code": 405,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Delete Specific Admin",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"users",
+														":user"
+													],
+													"variable": [
+														{
+															"key": "user",
+															"value": "2",
+															"description": "user"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "successful Operation",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "page Not Found",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "Categories",
+									"item": [
+										{
+											"name": "Get All Categories",
+											"request": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/categories?per_page=2",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"categories"
+													],
+													"query": [
+														{
+															"key": "per_page",
+															"value": "2",
+															"description": "sometimes"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Create New Category",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "formdata",
+													"formdata": [
+														{
+															"key": "name",
+															"value": "youssef",
+															"type": "text"
+														},
+														{
+															"key": "slug",
+															"value": "youssef-11ww",
+															"type": "text"
+														},
+														{
+															"key": "description",
+															"value": "asdasdad",
+															"description": "nullable",
+															"type": "text"
+														},
+														{
+															"key": "parent_id",
+															"value": "2",
+															"description": "nullable",
+															"type": "text"
+														},
+														{
+															"key": "is_active",
+															"value": "",
+															"description": "nullable | 0 or 1",
+															"type": "text"
+														},
+														{
+															"key": "sort_order",
+															"value": "",
+															"type": "text"
+														}
+													]
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/categories",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"categories"
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "POST",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Validation Issues",
+													"originalRequest": {
+														"method": "POST",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+													"code": 422,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Get Specific Category",
+											"request": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/categories/:category",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"categories",
+														":category"
+													],
+													"variable": [
+														{
+															"key": "category",
+															"value": "3"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Update Specific Category",
+											"request": {
+												"method": "PUT",
+												"header": [],
+												"body": {
+													"mode": "urlencoded",
+													"urlencoded": [
+														{
+															"key": "name",
+															"value": "youssef1",
+															"type": "text"
+														},
+														{
+															"key": "slug",
+															"value": "youssef-safwats",
+															"type": "text"
+														},
+														{
+															"key": "description",
+															"value": "asdasdad",
+															"type": "text"
+														},
+														{
+															"key": "parent_id",
+															"value": "2",
+															"type": "text"
+														},
+														{
+															"key": "is_active",
+															"value": "0",
+															"description": "0 or 1",
+															"type": "text"
+														},
+														{
+															"key": "sort_order",
+															"value": "33",
+															"type": "text"
+														}
+													]
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/categories/:category",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"categories",
+														":category"
+													],
+													"variable": [
+														{
+															"key": "category",
+															"value": "2"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Validation exception",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Method Not Allowed",
+													"code": 405,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Delete Specific Category",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/categories/:category",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"categories",
+														":category"
+													],
+													"variable": [
+														{
+															"key": "category",
+															"value": "2"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "successful Operation",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "page Not Found",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "Branches",
+									"item": [
+										{
+											"name": "Get All Branches",
+											"request": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/branches?per_page=2",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"branches"
+													],
+													"query": [
+														{
+															"key": "per_page",
+															"value": "2",
+															"description": "sometimes"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Create New Branch",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "formdata",
+													"formdata": [
+														{
+															"key": "name",
+															"value": "Branch",
+															"type": "text"
+														},
+														{
+															"key": "address",
+															"value": "Nasr City",
+															"type": "text"
+														},
+														{
+															"key": "phone",
+															"value": "+201114156130",
+															"type": "text"
+														},
+														{
+															"key": "email",
+															"value": "yousefsafwat367@gmail.com",
+															"type": "text"
+														},
+														{
+															"key": "manager_name",
+															"value": "GOOO",
+															"type": "text"
+														},
+														{
+															"key": "retention_rate",
+															"value": "30",
+															"description": "min : 0 , max : 100",
+															"type": "text"
+														},
+														{
+															"key": "is_active",
+															"value": "",
+															"description": "nullable | 0 or 1",
+															"type": "text"
+														},
+														{
+															"key": "opening_time",
+															"value": "12:00",
+															"description": "date format:   H:i",
+															"type": "text"
+														},
+														{
+															"key": "closing_time",
+															"value": "18:00 ",
+															"description": "date format:   H:i",
+															"type": "text"
+														}
+													]
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/branches",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"branches"
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "POST",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Validation Issues",
+													"originalRequest": {
+														"method": "POST",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+													"code": 422,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Get Specific Branch",
+											"request": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/branches/:branch",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"branches",
+														":branch"
+													],
+													"variable": [
+														{
+															"key": "branch",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Update Specific Branch",
+											"request": {
+												"method": "PUT",
+												"header": [],
+												"body": {
+													"mode": "urlencoded",
+													"urlencoded": [
+														{
+															"key": "name",
+															"value": "Branch",
+															"type": "text"
+														},
+														{
+															"key": "address",
+															"value": "Nasr City",
+															"type": "text"
+														},
+														{
+															"key": "phone",
+															"value": "+201114156130",
+															"type": "text"
+														},
+														{
+															"key": "email",
+															"value": "yousefsafwat367@gmail.com",
+															"type": "text"
+														},
+														{
+															"key": "manager_name",
+															"value": "GOOO",
+															"type": "text"
+														},
+														{
+															"key": "retention_rate",
+															"value": "30",
+															"type": "text"
+														},
+														{
+															"key": "is_active",
+															"value": "",
+															"type": "text",
+															"disabled": true
+														},
+														{
+															"key": "opening_time",
+															"value": "12:00",
+															"type": "text"
+														},
+														{
+															"key": "closing_time",
+															"value": "18:00",
+															"type": "text"
+														}
+													]
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/branches/:branch",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"branches",
+														":branch"
+													],
+													"variable": [
+														{
+															"key": "branch",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Validation exception",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Method Not Allowed",
+													"code": 405,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Delete Specific Branch",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/branches/:branch",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"branches",
+														":branch"
+													],
+													"variable": [
+														{
+															"key": "branch",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "successful Operation",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "page Not Found",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "Products",
+									"item": [
+										{
+											"name": "Get All Products",
+											"request": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/products?per_page=2",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"products"
+													],
+													"query": [
+														{
+															"key": "per_page",
+															"value": "2",
+															"description": "sometimes"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Create New Product",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "formdata",
+													"formdata": [
+														{
+															"key": "name",
+															"value": "Prouduct 111111111111",
+															"type": "text"
+														},
+														{
+															"key": "description",
+															"value": "sssssss",
+															"description": "nullable",
+															"type": "text"
+														},
+														{
+															"key": "price",
+															"value": "23222.33",
+															"type": "text"
+														},
+														{
+															"key": "cost_price",
+															"value": "23422.33",
+															"type": "text"
+														},
+														{
+															"key": "available",
+															"value": "2000",
+															"type": "text"
+														},
+														{
+															"key": "category_id",
+															"value": "1",
+															"type": "text"
+														},
+														{
+															"key": "image_url",
+															"value": "http://restaurant-challenge.test",
+															"type": "text"
+														},
+														{
+															"key": "is_active",
+															"value": "0",
+															"description": "nullable | 0 or 1",
+															"type": "text"
+														},
+														{
+															"key": "preparation_time",
+															"value": "100",
+															"description": "in minutes",
+															"type": "text"
+														}
+													]
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/products",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"products"
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "POST",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Validation Issues",
+													"originalRequest": {
+														"method": "POST",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+													"code": 422,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Get Specific Product",
+											"request": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/products/:product",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"products",
+														":product"
+													],
+													"variable": [
+														{
+															"key": "product",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Update Specific Product",
+											"request": {
+												"method": "PUT",
+												"header": [],
+												"body": {
+													"mode": "urlencoded",
+													"urlencoded": [
+														{
+															"key": "name",
+															"value": "Product",
+															"type": "text",
+															"disabled": true
+														},
+														{
+															"key": "description",
+															"value": "Description",
+															"type": "text",
+															"disabled": true
+														},
+														{
+															"key": "price",
+															"value": "25222.33",
+															"type": "text",
+															"disabled": true
+														},
+														{
+															"key": "cost_price",
+															"value": "23422.33",
+															"type": "text",
+															"disabled": true
+														},
+														{
+															"key": "available",
+															"value": "100",
+															"type": "text"
+														},
+														{
+															"key": "category_id",
+															"value": "1",
+															"type": "text",
+															"disabled": true
+														},
+														{
+															"key": "image_url",
+															"value": "http://restaurant-challenge.test",
+															"type": "text",
+															"disabled": true
+														},
+														{
+															"key": "is_active",
+															"value": "0",
+															"type": "text",
+															"disabled": true
+														},
+														{
+															"key": "preparation_time",
+															"value": "100",
+															"type": "text",
+															"disabled": true
+														}
+													]
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/products/:product",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"products",
+														":product"
+													],
+													"variable": [
+														{
+															"key": "product",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Validation exception",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Method Not Allowed",
+													"code": 405,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Delete Specific Product",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/products/:product",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"products",
+														":product"
+													],
+													"variable": [
+														{
+															"key": "product",
+															"value": "2"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "successful Operation",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "page Not Found",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "Orders",
+									"item": [
+										{
+											"name": "Get All Orders",
+											"request": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/orders?per_page=2",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"orders"
+													],
+													"query": [
+														{
+															"key": "per_page",
+															"value": "2",
+															"description": "sometimes"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Create New Order",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n    \"name\": \"Test Order #123\",\r\n    \"branch_id\": 2,\r\n    \"user_id\": 5,\r\n    \"customer_name\": \"John Doe\",\r\n    \"customer_email\": \"john.doe@example.com\",\r\n    \"customer_phone\": \"+1234567890\",\r\n    \"status\": \"pending\",\r\n    // \"notes\": \"This is a sample order created from Postman for testing.\",\r\n    \"items\": [\r\n        // {\r\n        //     \"product_id\": 1,\r\n        //     \"quantity\": 100\r\n        // },\r\n        {\r\n            \"product_id\": 3,\r\n            \"quantity\": 1\r\n        }\r\n    ]\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/orders",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"orders"
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "POST",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Validation Issues",
+													"originalRequest": {
+														"method": "POST",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users"
+															]
+														}
+													},
+													"status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+													"code": 422,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Get Specific Order",
+											"request": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/orders/:order",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"orders",
+														":order"
+													],
+													"variable": [
+														{
+															"key": "order",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Update Specific Order",
+											"request": {
+												"method": "PUT",
+												"header": [],
+												"body": {
+													"mode": "urlencoded",
+													"urlencoded": [
+														{
+															"key": "name",
+															"value": "Order #123",
+															"type": "text"
+														},
+														{
+															"key": "branch_id",
+															"value": "3",
+															"type": "text"
+														},
+														{
+															"key": "user_id",
+															"value": "3",
+															"type": "text"
+														},
+														{
+															"key": "customer_name",
+															"value": "GOOO",
+															"type": "text"
+														},
+														{
+															"key": "customer_email",
+															"value": "g@g.g",
+															"type": "text"
+														},
+														{
+															"key": "customer_phone",
+															"value": "01114156130",
+															"type": "text"
+														},
+														{
+															"key": "status",
+															"value": "confirmed",
+															"description": "pending\nconfirmed\npreparing\nready\ndelivered\ncancelled",
+															"type": "text"
+														},
+														{
+															"key": "notes",
+															"value": "",
+															"type": "text",
+															"disabled": true
+														}
+													]
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/orders/:order",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"orders",
+														":order"
+													],
+													"variable": [
+														{
+															"key": "order",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful Operation",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "Validation exception",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Method Not Allowed",
+													"code": 405,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										},
+										{
+											"name": "Delete Specific Order",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/v1/dashboard/orders/:order",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"v1",
+														"dashboard",
+														"orders",
+														":order"
+													],
+													"variable": [
+														{
+															"key": "order",
+															"value": "2"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "successful Operation",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												},
+												{
+													"name": "page Not Found",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/v1/dashboard/users/:user",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"v1",
+																"dashboard",
+																"users",
+																":user"
+															],
+															"variable": [
+																{
+																	"key": "user"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": null
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost"
+		}
+	]
+}

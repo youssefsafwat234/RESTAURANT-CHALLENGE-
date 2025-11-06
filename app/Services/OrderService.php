@@ -2,146 +2,203 @@
 
 namespace App\Services;
 
+use App\Contracts\Repositories\OrderRepositoryInterface;
+use App\Contracts\Repositories\ProductRepositoryInterface;
+use App\DTOs\OrderDTO;
 use App\Models\Order;
+use App\Models\OrderItem;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class OrderService
 {
-    /**
-     * The payment gateway for processing payments.
-     *
-     * @var
-     */
-    private $checkoutPaymentGateway;
-
-    /**
-     * The inventory manager for updating inventory.
-     *
-     * @var
-     */
-    private $inventoryManager;
-
-    /**
-     * The OrderService constructor.
-     *
-     * @param $checkoutPaymentGateway
-     * @param $inventoryManager
-     */
-    public function __construct($checkoutPaymentGateway, $inventoryManager)
+    public function __construct(
+        private OrderRepositoryInterface   $orderRepository,
+        private ProductRepositoryInterface $productRepository
+    )
     {
-        $this->checkoutPaymentGateway = $checkoutPaymentGateway;
-        $this->inventoryManager = $inventoryManager;
     }
 
     /**
-     * Validates the order, calculates order details, processes the order and payment,
-     * notifies the customer, and sends an invoice.
+     * Get all orders with pagination.
+     *
+     * @param int $perPage
+     * @return LengthAwarePaginator
+     */
+    public function getAllOrders(int $perPage = 15): LengthAwarePaginator
+    {
+        return $this->orderRepository->getWithItemsAndProducts($perPage);
+    }
+
+    /**
+     * Get order by ID.
+     *
+     * @param int $id
+     * @return Order
+     */
+    public function getOrderById(int|string $id): Order
+    {
+        return $this->orderRepository->findOrFail($id, ['*'], ['items.product', 'branch']);
+    }
+
+    /**
+     * Create a new order.
+     *
+     * @param OrderDTO $orderDTO
+     * @return Order
+     * @throws \Exception
+     */
+    public function createOrder(OrderDTO $orderDTO): Order
+    {
+        return DB::transaction(function () use ($orderDTO) {
+            // Validate product availability
+            $this->validateProductAvailability($orderDTO->getItems());
+
+            // Calculate order totals
+            $totals = $this->calculateOrderTotals($orderDTO->getItems());
+
+            // Create order
+            $orderData = array_merge($orderDTO->forCreation(), $totals);
+            $order = $this->orderRepository->create($orderData);
+
+            // Create order items
+            $this->createOrderItems($order, $orderDTO->getItems());
+
+            // Update product availability
+            $this->updateProductAvailability($orderDTO->getItems());
+
+            return $order->load(['items.product', 'branch']);
+        });
+    }
+
+    /**
+     * Update an existing order.
+     *
+     * @param int $id
+     * @param OrderDTO $orderDTO
+     * @return Order
+     */
+    public function updateOrder(int|string $id, OrderDTO $orderDTO): Order
+    {
+        return DB::transaction(function () use ($id, $orderDTO) {
+            $order = $this->orderRepository->findOrFail($id);
+
+            // Update order
+            return $this->orderRepository->update($id, $orderDTO->forUpdate())->load(['items.product', 'branch']);
+
+        });
+    }
+
+    /**
+     * Delete an order.
+     *
+     * @param int $id
+     * @return bool
+     */
+    public function deleteOrder(int|string $id): bool
+    {
+        return DB::transaction(function () use ($id) {
+            $order = $this->orderRepository->findOrFail($id);
+
+            $this->restoreProductAvailability($order);
+
+            return $this->orderRepository->delete($id);
+
+        });
+    }
+
+
+    /**
+     * Validate product availability for order items.
+     *
+     * @param array $items
+     * @throws \Exception
+     */
+    private function validateProductAvailability(array $items): void
+    {
+        foreach ($items as $item) {
+            $product = $this->productRepository->findOrFail($item['product_id']);
+
+            if ($product->available < $item['quantity']) {
+                throw new \JsonException(___('insufficient_stock_for_product', ['product' => $product->name]));
+            }
+        }
+    }
+
+    /**
+     * Calculate order totals.
+     *
+     * @param array $items
+     * @return array
+     */
+    private function calculateOrderTotals(array $items): array
+    {
+        $subtotal = 0;
+
+        foreach ($items as $item) {
+            $product = $this->productRepository->findOrFail($item['product_id']);
+            $subtotal += $product->price * $item['quantity'];
+        }
+
+        $taxRate = 0.1;
+        $taxAmount = $subtotal * $taxRate;
+        $totalAmount = $subtotal + $taxAmount;
+
+        return [
+            'total_amount' => $totalAmount,
+            'tax_amount' => $taxAmount,
+            'discount_amount' => 0,
+        ];
+    }
+
+    /**
+     * Create order items.
      *
      * @param Order $order
-     *
-     * @return void
+     * @param array $items
      */
-    public function placeOrder(Order $order): void
+    private function createOrderItems(Order $order, array $items): void
     {
-        $order = $this->validateOrder($order);
-        $order = $this->calculateOrderDetails($order);
+        foreach ($items as $item) {
+            $product = $this->productRepository->findOrFail($item['product_id']);
 
-        $this->processOrder($order);
-        $this->processPayment($order);
-
-        $this->notifyCustomer($order);
-        $this->sendInvoice($order);
+            OrderItem::create([
+                'order_id' => $order->id,
+                'product_id' => $item['product_id'],
+                'quantity' => $item['quantity'],
+                'price' => $product->price,
+            ]);
+        }
     }
 
     /**
-     * Stores the order and updates the inventory.
+     * Update product availability after order creation.
      *
-     * @param $order
-     *
-     * @return void
+     * @param array $items
      */
-    private function processOrder($order): void
+    private function updateProductAvailability(array $items): void
     {
-        $this->storeOrder($order);
-
-        $this->inventoryManager->updateInventory($order);
+        foreach ($items as $item) {
+            $product = $this->productRepository->findOrFail($item['product_id']);
+            $newAvailability = $product->available - $item['quantity'];
+            $this->productRepository->update($item['product_id'], ['available' => $newAvailability]);
+        }
     }
 
     /**
-     * Uses the checkout payment gateway to process the payment.
+     * Restore product availability after order deletion.
      *
-     * @param $order
-     *
-     * @return void
+     * @param Order $order
      */
-    private function processPayment($order): void
+    private function restoreProductAvailability(Order $order): void
     {
-        $this->checkoutPaymentGateway->processPayment($order->getTotalAmount());
+        foreach ($order->items as $item) {
+            $product = $this->productRepository->findOrFail($item->product_id);
+            $newAvailability = $product->available + $item->quantity;
+            $this->productRepository->update($item->product_id, ['available' => $newAvailability]);
+        }
     }
-
-    /**
-     * Sends a notification to the customer about the order.Options can include
-     * Push or SMS notifications.
-     *
-     * @param $order
-     *
-     * @return void
-     */
-    private function notifyCustomer($order)
-    {
-        // Notify the customer about the order.
-    }
-
-    /**
-     * Sends an invoice to the customer. Options can include email with invoice attachment
-     * or SMS with an invoice link.
-     *
-     * @param $order
-     *
-     * @return void
-     */
-    private function sendInvoice($order)
-    {
-        // Send the invoice to the customer.
-    }
-
-    /**
-     * Validates the order data.
-     *
-     * @param $order
-     *
-     * @return bool
-     * @thows ValidationException
-     */
-    private function validateOrder($order): bool
-    {
-        // Validate the order data.
-
-        return true;
-    }
-
-    /**
-     * Calculates the details of the order such as total amount, taxes, discounts, etc.
-     *
-     * @param $order
-     *
-     * @return void
-     */
-    private function calculateOrderDetails($order)
-    {
-        // Calculate the order details.
-    }
-
-    /**
-     * Stores the order in the database or any other storage mechanism.
-     *
-     * @param $order
-     *
-     * @return void
-     */
-    private function storeOrder($order)
-    {
-        // Store the order.
-    }
-
-
 }
